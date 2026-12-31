@@ -71,6 +71,8 @@ def f_sob(t,l,g,p):
         for j in range(3):d=.13;q=U(d);z=bpn(d,500,2600);put(z*np.sin(np.pi*q/d)**1.4,k+j*.17,g*(.55+.15*j),p)
         d=.75;q=U(d);z=bpn(d,350,1500)*(.6+.4*np.sin(2*np.pi*7.5*q));put(z*np.sin(np.pi*np.minimum(1,q/d))**1.2,k+.6,g*.8,p);k+=1.9
 def f_gasp(t,l,g,p):d=.42;q=U(d);z=bpn(d,700,4200);put(z*(q/d)**1.6*np.minimum(1,(d-q)/.05),t,g,p)
+def f_ghanti(t,l,g,p):
+    q=U(4.2);put(sum(np.sin(2*np.pi*f_*q+a_)*np.exp(-q*d_)*w_ for f_,d_,w_,a_ in((392,.7,.7,0),(784,.9,1,1),(1068,1.3,.55,2),(1571,1.8,.45,.5),(2350,2.8,.3,1.7),(3140,4,.2,.3)))*(1+.15*np.sin(2*np.pi*4.1*q))*np.minimum(1,q/.002),t,g*.5,p)
 _h=open('god.html').read();_SG=json.loads(_re.search(r'const SG=(.*?);\n',_h)[1])
 for kind,line,off,l,g,p in json.load(open('amb.json')):
     globals()['f_'+kind](_SG[line][1]+.1+off,l,g,p)

@@ -50,5 +50,9 @@ for n in (sys.argv[1:] or ['rahu','kaal','much','mark','vaman','rakt','prah','ek
         a=z.copy();a[:120]*=np.linspace(0,1,120);a[-300:]*=np.linspace(1,0,300);i=int(q[1]*sr);y[i:i+len(a)]+=a[:len(y)-i]
     w=wave.open(n+'/v.wav','wb');w.setparams((1,2,sr,0,'NONE',''));w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes());w.close()
     subprocess.run(['ffmpeg','-y','-v','error','-i',n+'/v.wav','-c:a','libopus','-b:a','96k',n+'/god.ogg'])
+    import align;WT=[]
+    for (tx,a0,b0),z in zip(T,SEG):
+        r_,pr,np_,ns=align.words(tx,z,sr);WT.append(r_);print(np_,'marks',ns,'pauses',len(pr),'matched',tx[:40])
+    json.dump(WT,open(n+'/wt.json','w'));mkv.build(n,l,SC[n],EV[n])
     e=np.array([np.sqrt((y[max(0,i*1600-400):i*1600+2000]**2).mean()) for i in range(len(y)//1600)]);e/=np.percentile(e,95)
     open(n+'/lip.js','w').write('const LIP='+json.dumps([round(min(1,float(q)),2) for q in e])+';');print(n,TOT);json.dump([round(sum(c)/2,2) for c in zip(C,C[1:]+[TOT-.4])],open(n+'/mid.json','w'))

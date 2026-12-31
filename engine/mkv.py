@@ -76,6 +76,10 @@ def build(name,lens,SC,EV):
             if d==0:return h[:a]+h[z+1:]
     s=head+s[i:];
     s=s[:i]+open('lib.js').read()+open('epic.js').read().replace("[RSI]:'ऋषि'","[RSI]:'%s'"%RN.get(name,'ऋषि')).replace("[ASR]:'राहु'","[ASR]:'%s'"%('असुर' if name=='mah' else 'राहु')).replace("[DRO]:'द्रोणाचार्य'","[DRO]:'%s'"%('ब्राह्मण देव' if name=='barb' else 'द्रोणाचार्य'))+open('creat.js').read()+open('bg.js').read()+open('fx.js').read()+open('wide.js').read()+open('ran.js').read()+open('karma.js').read()+'const SC_=[\n'+',\n'.join(js)+'];\n'+s[k:]
+    import os as _o
+    WT=json.load(open(name+'/wt.json')) if _o.path.exists(name+'/wt.json') else None
+    if WT and [len(x) for x in WT]==[len(x[0].split(' ')) for x in T]:
+        s=s.replace("return{a:a+OFF,b:b+OFF,w:w.map(","if(window.WT_="+json.dumps(WT)+")return{a:a+OFF,b:b+OFF,w:w.map((x,j)=>[x,a+OFF+WT_[SG.findIndex(q=>q[1]===a)][j]])};return{a:a+OFF,b:b+OFF,w:w.map(",1)
     i=s.index('const SG=');j=s.index('WD=SG.map');s=s[:i]+'const SG='+json.dumps(T,ensure_ascii=False)+';\n'+s[j:]
     ev={k:[] for k in 'boom bell pop hit magic coin dig chirp night hiss rumble damru gulp drip bat sea'.split()}
     for si,E in enumerate(EV):
