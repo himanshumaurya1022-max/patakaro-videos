@@ -1,0 +1,1 @@
+export HASH=$HASH;n=$1;shift;c=$1;shift;export RS=.85 NODE_PATH=$(npm root -g);node r.js $n still $@ 2>&1 | grep -E "TOT|ERR|rror:";montage $(for i in $@;do echo ${n}_$i.jpg;done) -tile ${c}x -geometry 250x444+3+3 m.jpg

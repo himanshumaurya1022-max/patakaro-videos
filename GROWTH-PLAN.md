@@ -6,3 +6,10 @@ User's target: 30,000 followers in 30 days (till 31 Jan). Start: YouTube 7 subs,
 - Replies in the page's name: short, respectful only ("Jai Shri Shyam 🙏"). No reply to abuse/arguments; tell the user.
 - Never: bought followers, fake engagement, sub4sub, spam, deleting live videos or spending money without asking.
 - Every day: log views/followers in score.json. Every 3 days: ask for the Studio "viewed vs swiped away" screenshot.
+
+## Added by the user's voice messages, 1 Jan 04:12-04:18
+- No approval needed for videos; decide alone. One best video a day beats five. Each one must improve on the last.
+- Film-level detail: foley.py (rain, fire, wind, birds, steps, bow, sobs, laughs) cued in <story>/amb.json, stereo; tears, smoke, foreground, leaves. Laugh/cry must be heard and seen.
+- Study how creators make things; never copy. No paid tools, no other AI. Series mark: karma scale (karma.js).
+- SEO: accurate Hindi question title with the names people search, 2-3 hashtags. First second must win "viewed vs swiped away".
+- YouTube is the main focus.
