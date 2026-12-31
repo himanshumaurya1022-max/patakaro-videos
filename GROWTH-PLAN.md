@@ -13,3 +13,5 @@ User's target: 30,000 followers in 30 days (till 31 Jan). Start: YouTube 7 subs,
 - Study how creators make things; never copy. No paid tools, no other AI. Series mark: karma scale (karma.js).
 - SEO: accurate Hindi question title with the names people search, 2-3 hashtags. First second must win "viewed vs swiped away".
 - YouTube is the main focus.
+- 1 Jan 04:23: do NOT delete or make private a video that is live and weak; ignore it and make the next one better. Nothing that harms the channel.
+- Analyse every video (views, likes, swipe-away when the user sends it) and write what to keep and what to change. Same care for Facebook as for YouTube.
