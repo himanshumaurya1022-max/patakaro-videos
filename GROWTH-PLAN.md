@@ -15,3 +15,6 @@ User's target: 30,000 followers in 30 days (till 31 Jan). Start: YouTube 7 subs,
 - YouTube is the main focus.
 - 1 Jan 04:23: do NOT delete or make private a video that is live and weak; ignore it and make the next one better. Nothing that harms the channel.
 - Analyse every video (views, likes, swipe-away when the user sends it) and write what to keep and what to change. Same care for Facebook as for YouTube.
+- 1 Jan 04:45: a story left open MUST get its Part 2, the very next day, on both platforms. If no Part 2 is planned, the story ends completely in the same video. Never move a Part 1 without its Part 2.
+- Open promises: Dhritarashtra (3 Jan) promises Gandhari ka shaap for 4 Jan. Kaalyavan P1 -> Muchukund P2. Mahadev P1 -> Rahu P2.
+- Captions: word times come from the voice (align.py). Check 'matched' equals marks/pauses for every new video.
