@@ -14,7 +14,7 @@ def syl(w):
         elif c in 'ंँः':n+=.2
     return max(.6,n)
 def words(text,z,sr):
-    f=int(sr*.01);e=np.array([np.sqrt((z[i:i+2*f]**2).mean()) for i in range(0,max(1,len(z)-2*f),f)]);th=np.percentile(e,90)*.10;q=e<th
+    f=int(sr*.01);e=np.array([np.sqrt((z[i:i+2*f]**2).mean()) for i in range(0,max(1,len(z)-2*f),f)]);p5,p90=np.percentile(e,[4,90]);th=max(p90*.10,min(p90*.24,p5+.10*(p90-p5)));q=e<th
     sil=[];i=0
     while i<len(q):
         j=i

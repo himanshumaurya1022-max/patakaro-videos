@@ -2,13 +2,13 @@ import json,subprocess,numpy as np,wave,os
 from lines import S
 import mkv,sys
 from sc_a import SC,EV
-import sc_b,sc_c,sc_d,sc_e,sc_f,sc_g,sc_h
-SC.update(sc_b.SC);EV.update(sc_b.EV);SC.update(sc_c.SC);EV.update(sc_c.EV);SC.update(sc_d.SC);EV.update(sc_d.EV);SC.update(sc_e.SC);EV.update(sc_e.EV);SC.update(sc_f.SC);EV.update(sc_f.EV);SC.update(sc_g.SC);EV.update(sc_g.EV);SC.update(sc_h.SC);EV.update(sc_h.EV)
+import sc_b,sc_c,sc_d,sc_e,sc_f,sc_g,sc_h,sc_i
+SC.update(sc_b.SC);EV.update(sc_b.EV);SC.update(sc_c.SC);EV.update(sc_c.EV);SC.update(sc_d.SC);EV.update(sc_d.EV);SC.update(sc_e.SC);EV.update(sc_e.EV);SC.update(sc_f.SC);EV.update(sc_f.EV);SC.update(sc_g.SC);EV.update(sc_g.EV);SC.update(sc_h.SC);EV.update(sc_h.EV);SC.update(sc_i.SC);EV.update(sc_i.EV)
 sr=48000
 def load(b):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',b,'-f','s16le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,'<i2')/32768
-BK={'dhrit':('dhrit.ogg','dhrit.json'),'bhishma':('bhishma.ogg','bhishma.json'),'nandi':('nandi.ogg','nandi.json'),'barb':('barb.ogg','barb.json'),'mah':('new.ogg','new.json'),'jar':('new.ogg','new.json')}
+BK={'gandh':('gandh.ogg','gandh.json'),'dhrit':('dhrit.ogg','dhrit.json'),'bhishma':('bhishma.ogg','bhishma.json'),'nandi':('nandi.ogg','nandi.json'),'barb':('barb.ogg','barb.json'),'mah':('new.ogg','new.json'),'jar':('new.ogg','new.json')}
 # character voices: (speed, pitch, bass dB, how much pauses grow)
-VO={'T':(.86,.90,4,1.8),'G':(.93,1.0,0,1.3),'N':(.95,1.0,1.5,1.25),'M':(.88,.88,5,1.9),'V':(.9,.93,4,1.7),'K':(.93,.955,3.5,1.6),'R':(.88,.90,4.5,1.7),'D':(.93,.98,2,1.3),'A':(.92,.86,5,1.35),'Y':(.88,.86,5,1.6),'W':(.92,.98,2,1.5),'X':(.88,.92,3,1.5),'C':(.95,1.0,0,1.2)}
+VO={'Q':(.90,.99,1,1.6),'T':(.86,.90,4,1.8),'G':(.93,1.0,0,1.3),'N':(.95,1.0,1.5,1.25),'M':(.88,.88,5,1.9),'V':(.9,.93,4,1.7),'K':(.93,.955,3.5,1.6),'R':(.88,.90,4.5,1.7),'D':(.93,.98,2,1.3),'A':(.92,.86,5,1.35),'Y':(.88,.86,5,1.6),'W':(.92,.98,2,1.5),'X':(.88,.92,3,1.5),'C':(.95,1.0,0,1.2)}
 def pauses(z,g):
     f=480;e=np.array([np.sqrt((z[i:i+f]**2).mean()) for i in range(0,len(z)-f+1,f)]);q=e<max(e.max()*.045,.004);out=[];i=0
     while i<len(q):
@@ -21,7 +21,7 @@ def pauses(z,g):
 def voice(y,v,own=False):
     sp,pt,bs,g=VO[v]
     if own:sp=min(1,sp+.05)
-    FXX=(',tremolo=f=5.1:d=0.13,vibrato=f=4.6:d=0.05' if v=='T' else '')+',equalizer=f=280:t=q:w=1:g=-1.2,equalizer=f=6800:t=q:w=1.4:g=-1.5,treble=g=1.8:f=9500'
+    FXX=(',tremolo=f=5.1:d=0.16' if v in('T','Q') else '')+',equalizer=f=280:t=q:w=1:g=-1.2,equalizer=f=6800:t=q:w=1.4:g=-1.5,treble=g=1.8:f=9500'
     af=f'rubberband=tempo={sp}:pitch={pt}:pitchq=quality:transients=smooth,bass=g={bs}:f=170:w=.8,equalizer=f=3600:t=q:w=1.1:g={2.5 if pt<.95 else 1},acompressor=threshold=0.1:ratio=2.5:attack=6:release=120:makeup=1.4{FXX},alimiter=limit=0.93'
     r=subprocess.run(['ffmpeg','-v','error','-f','s16le','-ar',str(sr),'-ac','1','-i','-','-af',af.replace('{FX}',''),'-f','s16le','-ar',str(sr),'-ac','1','-'],input=(y*32767).astype('<i2').tobytes(),capture_output=True).stdout
     z=pauses(np.frombuffer(r,'<i2')/32768,g);t=z[np.abs(z)>.02];z=np.clip(z*(.13/np.sqrt((t**2).mean())),-.97,.97);n=int(np.ceil(len(z)/1600))*1600;return np.pad(z,(0,n-len(z)))
@@ -39,6 +39,8 @@ for n in (sys.argv[1:] or ['rahu','kaal','much','mark','vaman','rakt','prah','ek
         z=voice(x[int(p*sr):int((p+d)*sr)],vv,own);p+=d
         if LX and (n,i) in LF:z=np.concatenate([voice(LA[LF[(n,i)]],'A',True),z])
         SEG.append(z)
+    for i,z in enumerate(SEG):  # VOICE CHECK: every line must really contain speech
+        e_=np.array([np.sqrt((z[q:q+2205]**2).mean()) for q in range(0,len(z)-2205,2205)]);assert abs(z.mean())<.01 and e_.std()/e_.mean()>.15,('line has no voice',n,i,V[i])
     k=0
     for s in S[n]:
         for q_ in range(len(s)):

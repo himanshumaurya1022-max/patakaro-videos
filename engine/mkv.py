@@ -75,7 +75,7 @@ def build(name,lens,SC,EV):
             d+={'{':1,'}':-1}.get(h[z],0)
             if d==0:return h[:a]+h[z+1:]
     s=head+s[i:];
-    s=s[:i]+open('lib.js').read()+open('epic.js').read().replace("[RSI]:'ऋषि'","[RSI]:'%s'"%RN.get(name,'ऋषि')).replace("[ASR]:'राहु'","[ASR]:'%s'"%('असुर' if name=='mah' else 'राहु')).replace("[DRO]:'द्रोणाचार्य'","[DRO]:'%s'"%('ब्राह्मण देव' if name=='barb' else 'द्रोणाचार्य'))+open('creat.js').read()+open('bg.js').read()+open('fx.js').read()+open('wide.js').read()+open('ran.js').read()+open('karma.js').read()+'const SC_=[\n'+',\n'.join(js)+'];\n'+s[k:]
+    s=s[:i]+open('lib.js').read()+open('epic.js').read().replace("[RSI]:'ऋषि'","[RSI]:'%s'"%RN.get(name,'ऋषि')).replace("[ASR]:'राहु'","[ASR]:'%s'"%('असुर' if name=='mah' else 'राहु')).replace("[DRO]:'द्रोणाचार्य'","[DRO]:'%s'"%('ब्राह्मण देव' if name=='barb' else 'द्रोणाचार्य'))+open('creat.js').read()+open('bg.js').read()+open('fx.js').read()+open('wide.js').read()+open('ran.js').read()+open('karma.js').read()+open('gandh.js').read()+'const SC_=[\n'+',\n'.join(js)+'];\n'+s[k:]
     import os as _o
     WT=json.load(open(name+'/wt.json')) if _o.path.exists(name+'/wt.json') else None
     if WT and [len(x) for x in WT]==[len(x[0].split(' ')) for x in T]:
@@ -98,7 +98,7 @@ def build(name,lens,SC,EV):
 if __name__=='__main__':
     import os,shutil,importlib
     from sc_a import SC,EV
-    for m in ('sc_b','sc_c','sc_d','sc_e','sc_f','sc_g','sc_h'):
+    for m in ('sc_b','sc_c','sc_d','sc_e','sc_f','sc_g','sc_h','sc_i'):
         if os.path.exists(m+'.py'):
             x=importlib.import_module(m);SC.update(x.SC);EV.update(x.EV)
     for n in sys.argv[1:]:
