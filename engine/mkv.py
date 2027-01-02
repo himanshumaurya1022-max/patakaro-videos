@@ -41,7 +41,8 @@ G('#dca678','#9a6440','#fff8ea','#bfae98',t='#c8d0e0',t2='#6a7490',lng=1,sash=1,
 G('#dca678','#9a6440','#fff8ea','#bfae98',bare=1,lng=1,beard=1,kun=1,neck=1,til=1,hair='#f4f0ea',w=1.08,h=1.08),
 G('#d8a478','#98623e','#e8c06a','#9a6a1a',t='#7a3fa8',t2='#3a1a5a',lng=1,sash=1,beard=1,crown='#36a878',kun=1,neck=1,roy=1,hair='#d8d2cc',w=1.12,h=1.06),
 G('#b87a4c','#7a4a2a','#5a6a2a','#2c3614',t='#8a5a2a',t2='#4a2c12',beard=1,sash=1,band=1,neck=1,hair='#1c120e',w=1.08,h=1.05),
-G('#e8b88c','#b48058','#d8e0f0','#8a98b8',t='#e8ecf8',t2='#98a4c4',sash=1,fem=1,lng=1,til=2,neck=1,crown='#3f8ad8',kun=1,w=.98,h=1.04)]
+G('#e8b88c','#b48058','#d8e0f0','#8a98b8',t='#e8ecf8',t2='#98a4c4',sash=1,fem=1,lng=1,til=2,neck=1,crown='#3f8ad8',kun=1,w=.98,h=1.04),
+G('#f0965a','#b85a24','#e0263a','#8a0f20',bare=1,lng=1,neck=1,crown='#e0324a',kun=1,god=1,hair='#7a3414',w=1.12,h=1.04)]
 LION="""if(c.lion){for(let r=1;r>=0;r--)for(let i=0;i<22;i++){const a=i*P2/22+r*.14,R_=r?104:84;X.save();X.translate(co(a)*R_*.86,6+sn(a)*R_*.86);X.rotate(a);sh(EL(0,0,34,17),r?'#a8501a':'#d87a24',3,'#6a2c0c');X.restore()}sh(EL(0,8,66,68),rg(-14,-14,6,84,'#ffd88a','#f0b050','#c8812a'),6);for(const s of[-1,1]){sh(EL(s*25,-8,17,11,s*.18),'#fff8e0',4);X.fillStyle='#8a2a0c';X.fill(EL(s*23,-7,8));X.fillStyle='#1a0a06';X.fill(EL(s*23,-7,4.6));X.lineWidth=7;X.strokeStyle='#7a3410';X.lineCap='round';X.beginPath();X.moveTo(s*8,-22);X.quadraticCurveTo(s*26,-33,s*46,-24);X.stroke()}sh(EL(0,36,36,25),'#fff0cc',4);const lm=(o.m||0)*14;sh(EL(0,49+lm*.5,19,3+lm),'#7a1c18',3);sh(PG([-15,16],[15,16],[0,34]),'#8a3a28',4);X.lineWidth=7;X.strokeStyle='#e23a22';X.beginPath();X.moveTo(0,-46);X.lineTo(0,-26);X.stroke();const q=new Path2D();q.moveTo(-58,-46);q.lineTo(-66,-98);q.lineTo(-34,-84);q.lineTo(0,-150);q.lineTo(34,-84);q.lineTo(66,-98);q.lineTo(58,-46);q.quadraticCurveTo(0,-68,-58,-46);q.closePath();sh(q,lg(-60,-140,60,-40,'#fff0a8','#f7bd34','#a8660c'),5);sh(EL(0,-86,13,17),c.crown,4)}
 """
 RN={'nandi':'ऋषि शिलाद','jar':'ऋषि','mah':'ऋषि','barb':'ऋषि','vaman':'शुक्राचार्य','mark':'ऋषि मृकंडु','aksh':'दुर्वासा ऋषि'}
@@ -75,7 +76,7 @@ def build(name,lens,SC,EV):
             d+={'{':1,'}':-1}.get(h[z],0)
             if d==0:return h[:a]+h[z+1:]
     s=head+s[i:];
-    s=s[:i]+open('lib.js').read()+open('epic.js').read().replace("[RSI]:'ऋषि'","[RSI]:'%s'"%RN.get(name,'ऋषि')).replace("[ASR]:'राहु'","[ASR]:'%s'"%('असुर' if name=='mah' else 'राहु')).replace("[DRO]:'द्रोणाचार्य'","[DRO]:'%s'"%('ब्राह्मण देव' if name=='barb' else 'द्रोणाचार्य'))+open('creat.js').read()+open('bg.js').read()+open('fx.js').read()+open('wide.js').read()+open('ran.js').read()+open('karma.js').read()+open('gandh.js').read()+'const SC_=[\n'+',\n'.join(js)+'];\n'+s[k:]
+    s=s[:i]+open('lib.js').read()+open('epic.js').read().replace("[RSI]:'ऋषि'","[RSI]:'%s'"%RN.get(name,'ऋषि')).replace("[ASR]:'राहु'","[ASR]:'%s'"%('असुर' if name=='mah' else 'राहु')).replace("[DRO]:'द्रोणाचार्य'","[DRO]:'%s'"%('ब्राह्मण देव' if name=='barb' else 'द्रोणाचार्य'))+open('creat.js').read()+open('bg.js').read()+open('fx.js').read()+open('wide.js').read()+open('ran.js').read()+open('karma.js').read()+open('gandh.js').read()+open('rath.js').read()+'const SC_=[\n'+',\n'.join(js)+'];\n'+s[k:]
     import os as _o
     WT=json.load(open(name+'/wt.json')) if _o.path.exists(name+'/wt.json') else None
     if WT and [len(x) for x in WT]==[len(x[0].split(' ')) for x in T]:
@@ -98,7 +99,7 @@ def build(name,lens,SC,EV):
 if __name__=='__main__':
     import os,shutil,importlib
     from sc_a import SC,EV
-    for m in ('sc_b','sc_c','sc_d','sc_e','sc_f','sc_g','sc_h','sc_i'):
+    for m in ('sc_b','sc_c','sc_d','sc_e','sc_f','sc_g','sc_h','sc_i','sc_j'):
         if os.path.exists(m+'.py'):
             x=importlib.import_module(m);SC.update(x.SC);EV.update(x.EV)
     for n in sys.argv[1:]:

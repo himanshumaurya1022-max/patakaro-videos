@@ -2,13 +2,13 @@ import json,subprocess,numpy as np,wave,os
 from lines import S
 import mkv,sys
 from sc_a import SC,EV
-import sc_b,sc_c,sc_d,sc_e,sc_f,sc_g,sc_h,sc_i
-SC.update(sc_b.SC);EV.update(sc_b.EV);SC.update(sc_c.SC);EV.update(sc_c.EV);SC.update(sc_d.SC);EV.update(sc_d.EV);SC.update(sc_e.SC);EV.update(sc_e.EV);SC.update(sc_f.SC);EV.update(sc_f.EV);SC.update(sc_g.SC);EV.update(sc_g.EV);SC.update(sc_h.SC);EV.update(sc_h.EV);SC.update(sc_i.SC);EV.update(sc_i.EV)
+import sc_b,sc_c,sc_d,sc_e,sc_f,sc_g,sc_h,sc_i,sc_j
+SC.update(sc_b.SC);EV.update(sc_b.EV);SC.update(sc_c.SC);EV.update(sc_c.EV);SC.update(sc_d.SC);EV.update(sc_d.EV);SC.update(sc_e.SC);EV.update(sc_e.EV);SC.update(sc_f.SC);EV.update(sc_f.EV);SC.update(sc_g.SC);EV.update(sc_g.EV);SC.update(sc_h.SC);EV.update(sc_h.EV);SC.update(sc_i.SC);EV.update(sc_i.EV);SC.update(sc_j.SC);EV.update(sc_j.EV)
 sr=48000
 def load(b):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',b,'-f','s16le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,'<i2')/32768
-BK={'gandh':('gandh.ogg','gandh.json'),'dhrit':('dhrit.ogg','dhrit.json'),'bhishma':('bhishma.ogg','bhishma.json'),'nandi':('nandi.ogg','nandi.json'),'barb':('barb.ogg','barb.json'),'mah':('new.ogg','new.json'),'jar':('new.ogg','new.json')}
+BK={'rath':('rath_src.wav','rath.json'),'gandh':('gandh.ogg','gandh.json'),'dhrit':('dhrit.ogg','dhrit.json'),'bhishma':('bhishma.ogg','bhishma.json'),'nandi':('nandi.ogg','nandi.json'),'barb':('barb.ogg','barb.json'),'mah':('new.ogg','new.json'),'jar':('new.ogg','new.json')}
 # character voices: (speed, pitch, bass dB, how much pauses grow)
-VO={'Q':(.90,.99,1,1.6),'T':(.86,.90,4,1.8),'G':(.93,1.0,0,1.3),'N':(.95,1.0,1.5,1.25),'M':(.88,.88,5,1.9),'V':(.9,.93,4,1.7),'K':(.93,.955,3.5,1.6),'R':(.88,.90,4.5,1.7),'D':(.93,.98,2,1.3),'A':(.92,.86,5,1.35),'Y':(.88,.86,5,1.6),'W':(.92,.98,2,1.5),'X':(.88,.92,3,1.5),'C':(.95,1.0,0,1.2)}
+VO={'J':(.95,.99,2.5,1.35),'Q':(.90,.99,1,1.6),'T':(.86,.90,4,1.8),'G':(.93,1.0,0,1.3),'N':(.95,1.0,1.5,1.25),'M':(.88,.88,5,1.9),'V':(.9,.93,4,1.7),'K':(.93,.955,3.5,1.6),'R':(.88,.90,4.5,1.7),'D':(.93,.98,2,1.3),'A':(.92,.86,5,1.35),'Y':(.88,.86,5,1.6),'W':(.92,.98,2,1.5),'X':(.88,.92,3,1.5),'C':(.95,1.0,0,1.2)}
 def pauses(z,g):
     f=480;e=np.array([np.sqrt((z[i:i+f]**2).mean()) for i in range(0,len(z)-f+1,f)]);q=e<max(e.max()*.045,.004);out=[];i=0
     while i<len(q):
